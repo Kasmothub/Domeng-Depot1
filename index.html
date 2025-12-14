@@ -6,91 +6,104 @@
   <title>Domeng Depot</title>
   <style>
     :root {
-      --bg1: #FFD3B6;  /* lighter peachy orange for a playful mood */
+      --bg1: #FFD3B6;  /* lighter peachy orange */
       --bg2: #EE4D2D;  /* Shopee-ish orange */
       --card: #ffffff;
       --text: #2b2b2b;
       --muted: #666666;
-      --link: #ffffff;
     }
+
+    /* Reset */
     html, body { margin:0; padding:0; }
+
+    /* Use dynamic viewport height to avoid scroll, with fallback */
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
       color: var(--text);
+      /* Preferred: dynamic viewport height (modern browsers) */
+      height: 100dvh;
+      /* Fallback for older browsers */
       min-height: 100vh;
       background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      /* Tighten overall padding to reduce total height */
+      padding: 12px 12px;
       text-align: center;
+      /* Prevent any overflow triggering a scrollbar */
+      overflow: hidden;
+      /* Account for devices with gesture/nav bars at the bottom */
+      padding-bottom: calc(12px + env(safe-area-inset-bottom));
     }
 
-    /* Heading (reduced spacing by ~1 enter) */
+    /* Heading (tight spacing) */
     .greet {
       color: #fff;
       text-shadow: 0 2px 10px rgba(0,0,0,.25);
       font-weight: 800;
-      font-size: 1.8rem;
-      margin-bottom: 4px; /* was 8px */
+      font-size: 1.5rem;
+      margin-bottom: 4px;
     }
 
-    /* Card (white box) */
+    /* Card (white box) — compact */
     .card {
       width: 100%;
-      max-width: 720px;
+      max-width: 640px;
       background: var(--card);
-      border-radius: 18px;
-      box-shadow: 0 20px 40px rgba(0,0,0,.25);
+      border-radius: 16px;
+      box-shadow: 0 16px 32px rgba(0,0,0,.22);
       overflow: hidden;
     }
     .body {
-      padding: 18px 18px; /* was 22px 20px — slightly tighter */
+      padding: 14px 14px;
     }
 
     /* Pick-up line: question + answer on separate lines */
     .line {
-      font-family: cursive, "Comic Sans MS", "Brush Script MT", system-ui, sans-serif; /* playful cursive */
-      font-size: 1.6rem;
-      line-height: 1.4;
-      margin: 0 0 8px; /* slightly tighter */
+      font-family: cursive, "Comic Sans MS", "Brush Script MT", system-ui, sans-serif;
+      font-size: 1.35rem;
+      line-height: 1.35;
+      margin: 0 0 6px;
       color: #1f1f1f;
     }
     .qa .q { display:block; }
-    .qa .a { display:block; margin-top: 8px; opacity: .9; }
+    .qa .a { display:block; margin-top: 6px; opacity: .9; }
 
-    /* Bottom fixed clickable bar (made ~two enters smaller) */
+    /* Bottom fixed clickable bar — compact and safe-area aware */
     .footer-bar {
       position: fixed;
       left: 50%;
-      bottom: 12px;
+      bottom: calc(8px + env(safe-area-inset-bottom));
       transform: translateX(-50%);
       z-index: 9999;
-      background: rgba(0,0,0,.20);
-      border-radius: 10px;
-      box-shadow: 0 6px 18px rgba(0,0,0,.3);
+      background: rgba(0,0,0,.18);
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.25);
+      max-width: 90vw;
     }
     .footer-btn {
       appearance: none;
       border: none;
       background: transparent;
       color: #fff;
-      text-shadow: 0 2px 8px rgba(0,0,0,.3);
-      font-size: 0.5rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,.28);
+      font-size: 0.95rem;
       font-weight: 700;
-      padding: 10px 14px;      /* was 14px 16px — smaller height */
+      padding: 8px 12px;
       border-radius: 12px;
       cursor: pointer;
       display: block;
-      white-space: pre-line;    /* respects line breaks */
-      line-height: 1;        /* slightly tighter line height */
+      white-space: pre-line; /* respects line breaks */
+      line-height: 1.3;
     }
-    .footer-btn:active { opacity: .9; }
+    .footer-btn:active { opacity: .92; }
 
-    @media (max-width: 480px) {
-      .line { font-size: 1.4rem; }
-      .greet { font-size: 1.6rem; }
+    @media (max-width: 380px) {
+      .greet { font-size: 1.4rem; }
+      .line  { font-size: 1.25rem; }
+      .body  { padding: 12px; }
     }
   </style>
 </head>
@@ -109,15 +122,15 @@
     </div>
   </div>
 
-  <!-- Fixed bottom clickable message (no extra blank line, tighter padding) -->
+  <!-- Fixed bottom clickable message -->
   <div class="footer-bar">
     <button id="footerBtn" class="footer-btn">
-      kung natuwa ka,<br>pindutin mo naman ako please..
+      kung natuwa ka,<br>pindutin mo naman ako please
     </button>
   </div>
 
 <script>
-  // 1) Replace with your exact Shopee affiliate URL:
+  // 1) Permanent shop URL (no need to change)
   const BASE_LINK = "https://collshp.com/domengdepot";
 
   // 2) Preserve QR parameters (e.g., ?src=tiktok) without overwriting your own
