@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Domeng Depot</title>
+  <style>
+    :root {
+      --bg1: #FFD3B6;  /* lighter peachy orange for a playful mood */
+      --bg2: #EE4D2D;  /* Shopee-ish orange */
+      --card: #ffffff;
+      --text: #2b2b2b;
+      --muted: #666666;
+      --link: #ffffff;
+    }
+    html, body { margin:0; padding:0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* Heading (reduced spacing by ~1 enter) */
+    .greet {
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0,0,0,.25);
+      font-weight: 800;
+      font-size: 1.8rem;
+      margin-bottom: 4px; /* was 8px */
+    }
+
+    /* Card (white box) */
+    .card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 20px 40px rgba(0,0,0,.25);
+      overflow: hidden;
+    }
+    .body {
+      padding: 18px 18px; /* was 22px 20px — slightly tighter */
+    }
+
+    /* Pick-up line: question + answer on separate lines */
+    .line {
+      font-family: cursive, "Comic Sans MS", "Brush Script MT", system-ui, sans-serif; /* playful cursive */
+      font-size: 1.6rem;
+      line-height: 1.4;
+      margin: 0 0 8px; /* slightly tighter */
+      color: #1f1f1f;
+    }
+    .qa .q { display:block; }
+    .qa .a { display:block; margin-top: 8px; opacity: .9; }
+
+    /* Bottom fixed clickable bar (made ~two enters smaller) */
+    .footer-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      z-index: 9999;
+      background: rgba(0,0,0,.20);
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.3);
+    }
+    .footer-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0,0,0,.3);
+      font-size: 0.5rem;
+      font-weight: 700;
+      padding: 10px 14px;      /* was 14px 16px — smaller height */
+      border-radius: 12px;
+      cursor: pointer;
+      display: block;
+      white-space: pre-line;    /* respects line breaks */
+      line-height: 1;        /* slightly tighter line height */
+    }
+    .footer-btn:active { opacity: .9; }
+
+    @media (max-width: 480px) {
+      .line { font-size: 1.4rem; }
+      .greet { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Heading -->
+  <div class="greet">Hey there 👋</div>
+
+  <!-- Card (box) with only the pick-up line) -->
+  <div class="card">
+    <div class="body">
+      <p class="line qa">
+        <span id="q" class="q">Loading…</span>
+        <span id="a" class="a"></span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Fixed bottom clickable message (no extra blank line, tighter padding) -->
+  <div class="footer-bar">
+    <button id="footerBtn" class="footer-btn">
+      kung natuwa ka,<br>pindutin mo naman ako please..
+    </button>
+  </div>
+
+<script>
+  // 1) Replace with your exact Shopee affiliate URL:
+  const BASE_LINK = "https://collshp.com/domengdepot";
+
+  // 2) Preserve QR parameters (e.g., ?src=tiktok) without overwriting your own
+  function mergeParams(baseUrl, extraParams) {
+    const u = new URL(baseUrl);
+    for (const [k,v] of extraParams.entries()) {
+      if (!u.searchParams.has(k)) { u.searchParams.set(k, v); }
+    }
+    return u.toString();
+  }
+
+  // 3) Question + answer pairs
+  const LINES = [
+    { q: "Are you Wi‑Fi?", a: "Because I’m feeling a strong connection. 📶" },
+    { q: "Is your name Google?", a: "You’ve got everything I’m searching for." },
+    { q: "You a coupon?", a: "Because I can’t resist applying you. 💸" },
+    { q: "Got a map?", a: "I got lost in your eyes… and the deals. 👀🛍️" },
+    { q: "Are you a keyboard?", a: "Because you’re just my type." },
+    { q: "May promo ka ba?", a: "Kasi sa’yo lang naka‑sale puso ko. 💙" }
+  ];
+
+  // 4) Pick one line and render
+  const pick = LINES[Math.floor(Math.random() * LINES.length)];
+  document.getElementById('q').textContent = pick.q;
+  document.getElementById('a').textContent = pick.a;
+
+  // 5) Final link + navigate on click via JS (reliable across webviews)
+  const finalLink = mergeParams(BASE_LINK, new URLSearchParams(location.search));
+  const footerBtn = document.getElementById('footerBtn');
+
+  function navigate() {
+    try { window.location.href = finalLink; } catch(e) {}
+    setTimeout(() => { window.open(finalLink, "_self"); }, 200);
+  }
+
+  footerBtn.addEventListener('click', (e) => { e.preventDefault(); navigate(); });
+</script>
+</body>
+</html>
